@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../auth/guard.php'; ?>
 <style>
 #ModalTabAssociative .modal-dialog{max-width:min(1100px,calc(100% - 24px));margin-inline:auto}
 #ModalTabAssociative .modal-body{min-width:0;padding:20px;overflow-y:auto;text-align:left}

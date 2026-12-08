@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/auth/guard.php';
+
 
 $dirpath = (__DIR__);
 $nfile = (__FILE__);

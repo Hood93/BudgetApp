@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../auth/guard.php'; ?>
 <!-- Modal Transazioni Ricorrenti -->
 
 <div class="modal modal-lg" id="VistaTransazioniRicorrenti" role = "dialog" data-bs-backdrop="static">

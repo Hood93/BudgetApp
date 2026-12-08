@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../auth/guard.php'; ?>
 <!-- Modal -->
 <div class="modal fade" id="ModalFile" tabindex="-1" aria-labelledby="ModalFile" data-bs-backdrop="static" aria-hidden="true" role="dialog">
     <div class="modal-dialog">
@@ -8,6 +9,7 @@
             </div>
             <div class="modal-body">
                 <form action="php/uploadcsvbudget.php" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="ba_csrf" value="<?= ba_escape(ba_csrf_token()) ?>">
                     <div class="input-group mb-3">
                     <input type="file" class="form-control" id="formFile" name="formFile">
                     <input type="submit" name="submit" value="upload" class="btn btn-dark">

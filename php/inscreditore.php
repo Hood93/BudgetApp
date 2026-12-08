@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../auth/guard.php';
+
 include "db.php";
 include "utility.php";
 

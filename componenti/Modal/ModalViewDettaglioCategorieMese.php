@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../auth/guard.php'; ?>
 <!-- Modal Dettaglio Categorie Mese -->
 
 <div class="modal modal-lg" id="VistaDettaglioCategorieMese" role="dialog" data-bs-backdrop="static">

@@ -1,0 +1,19 @@
+name: BudgetApp authentication
+on:
+  push:
+    branches: [feature_authentication]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP and Python
+        run: |
+          php -v
+          python3 --version
+      - name: Authentication integration tests
+        run: python3 tests/test_auth.py

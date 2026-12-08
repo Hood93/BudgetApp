@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../auth/guard.php';
+
 //ini_set('display_errors', 1);
 include "../db.php";
 include "../utility.php";

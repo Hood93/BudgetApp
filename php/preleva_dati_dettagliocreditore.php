@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../auth/guard.php';
+
 require_once __DIR__ . '/db.php';
 $id = trim((string)($_POST['idcreditore'] ?? ''));
 if (!ctype_digit($id) || (int)$id < 1) {

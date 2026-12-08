@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../auth/guard.php';
+
 ini_set('display_errors', '0');
 $servername = (getenv('BUDGET_DB_HOST') !== false ? getenv('BUDGET_DB_HOST') : "10.147.1.249");
 $username = (getenv('BUDGET_DB_USER') !== false ? getenv('BUDGET_DB_USER') : "root");

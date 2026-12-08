@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../auth/guard.php'; ?>
             <!-- Modal -->
             <div class="modal fade" id="ModalEditCatAssociativa" role="dialog">
               <div class="modal-dialog">

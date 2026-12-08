@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../auth/guard.php';
+
 //da rivedere
 include "db.php";
 $editidcatassociativa = $_POST['editidcatassociativa'];

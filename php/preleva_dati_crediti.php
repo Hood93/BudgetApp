@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../auth/guard.php';
+
 require_once __DIR__ . '/db.php';
 
 $result = mysqli_query($conn, 'SELECT * FROM crediti ORDER BY idcrediti DESC');

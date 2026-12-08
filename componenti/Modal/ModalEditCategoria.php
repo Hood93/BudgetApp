@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../auth/guard.php'; ?>
 <div class="modal fade" id="ModalEditCategoria" tabindex="-1" aria-labelledby="editCategoriaTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">

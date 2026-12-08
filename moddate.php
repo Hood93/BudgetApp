@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/auth/guard.php';
+
 include "php/db.php";
 
 $query = "select categorie,idBudgetTable from budget.budgettable";
