@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../auth/guard.php';
+
 require_once __DIR__ . '/db.php';
 
 $category = trim((string)($_POST['categoria'] ?? ''));

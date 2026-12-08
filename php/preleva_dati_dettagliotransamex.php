@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../auth/guard.php'; ?>
 <div class="table-responsive">
     <table class="table table-bordered table-striped table-hover" id="table_DettaglioTransRicorrenti">
         <thead class="bg-light text-dark">

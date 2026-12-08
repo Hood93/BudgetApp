@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../auth/guard.php';
+
 require_once __DIR__ . '/db.php';
 
 // Existing callers send zero-based month indexes (January = 0).

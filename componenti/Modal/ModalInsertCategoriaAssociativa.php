@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../auth/guard.php'; ?>
 <div class="modal fade ba-ass-insert" id="ModalNewCatAssociativa" tabindex="-1" aria-labelledby="ModalNewCatAssociativaTitle" aria-hidden="true">
  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
   <div class="modal-content">

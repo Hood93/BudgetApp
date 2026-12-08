@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../auth/guard.php';
+
 // Shared visual shell. Keep existing route variables and legacy AJAX hooks intact.
 $baCurrentPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
 $baLinks = [
@@ -27,6 +29,10 @@ $baTitle = ['Homepage.php'=>'Dashboard','Gestione.php'=>'Gestione budget','Trans
         <?php if ($page === 'TransazioniPending.php'): ?><span class="badge text-bg-danger" id="count" aria-label="Transazioni in sospeso"></span><?php endif; ?>
       </a>
     <?php endforeach; ?>
+    <form method="post" action="<?= ba_escape(BA_BASE . 'Logout.php') ?>" class="ba-logout-form">
+      <input type="hidden" name="ba_csrf" value="<?= ba_escape(ba_csrf_token()) ?>">
+      <button type="submit" class="nav-link w-100 text-start"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Esci</span></button>
+    </form>
   </nav>
   <div class="ba-footer"><i class="fa-solid fa-shield-halved me-2"></i>Gestione finanziaria</div>
 </aside>
@@ -34,6 +40,7 @@ $baTitle = ['Homepage.php'=>'Dashboard','Gestione.php'=>'Gestione budget','Trans
   <div class="d-flex align-items-center gap-3"><button class="ba-mobile-toggle" type="button" id="baMenuToggle" aria-controls="baSidebar" aria-expanded="false" aria-label="Apri menu"><i class="fa-solid fa-bars"></i></button><div><h1 class="ba-page-title"><?php echo htmlspecialchars($baTitle, ENT_QUOTES, 'UTF-8'); ?></h1><div class="ba-topbar-note">Panoramica delle tue finanze</div></div></div>
   <div class="ba-topbar-tools"><button type="button" id="baThemeToggle" class="ba-theme-toggle" aria-label="Cambia tema" title="Tema: automatico"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span id="baThemeLabel">Auto</span></button><span class="d-none d-sm-inline-flex align-items-center gap-2 text-secondary small"><i class="fa-regular fa-calendar"></i><?php echo date('d/m/Y'); ?></span></div>
 </header>
+<script src="assets/auth-client.js" data-base="<?= ba_escape(BA_BASE) ?>" data-csrf="<?= ba_escape(ba_csrf_token()) ?>"></script>
 <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
 <script>
 (function(){

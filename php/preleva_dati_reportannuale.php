@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../auth/guard.php';
+
 require_once __DIR__ . '/db.php';
 $year = trim((string)($_POST['cerca'] ?? date('Y')));
 if (!preg_match('/^[0-9]{4}$/', $year)) {
