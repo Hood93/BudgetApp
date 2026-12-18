@@ -56,7 +56,7 @@ while ($row = mysqli_fetch_assoc($result)):
         }
     }
 ?>
-<tr>
+<tr data-budget-id="<?php echo $escape($row['idBudgetTable']); ?>">
 <td><?php echo $escape($row['data_operazione']); ?></td>
 <td><?php echo $escape($row['descrizione']); ?></td>
 <td class="text-end <?php echo $income > 0 ? 'ba-amount-positive' : 'ba-amount-muted'; ?>"><?php echo $money($income); ?></td>
