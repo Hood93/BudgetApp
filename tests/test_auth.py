@@ -136,6 +136,12 @@ def run():
                 check(request("php/auth_probe.php", "POST", csrf=csrf)[0] == 200, "Valid AJAX CSRF denied")
                 check(request("php/auth_probe.php", "POST", {"ba_csrf": csrf})[0] == 200, "Native form CSRF denied")
                 check(request("php/uploadcsvbudget.php", "POST")[0] == 403, "Upload without token reaches DB")
+                # A missing transaction ID must never reach the database.
+                for path in ("php/preleva_dati_dettagliotransamex.php", "php/insupddettamex.php"):
+                    for invalid_id in ("", "0", "-1", "abc", "1 OR 1=1"):
+                        data = {"idtransamex": invalid_id, "descrizioneamex": "test", "importoamex": "1.23", "newtipocartaamex": "test"}
+                        check(request(path, "POST", data, csrf=csrf)[0] == 400, "Invalid Amex transaction ID accepted: " + path)
+                    check(request(path, "POST", csrf=csrf)[0] == 400, "Missing Amex transaction ID accepted: " + path)
                 for path in endpoints:
                     if re.match(r"php/(ins|upd|update_|dis|upload)", path):
                         check(request(path)[0] == 405, "Mutation allowed by GET: " + path)

@@ -59,28 +59,3 @@ foreach ($months as $number => $name) {
 echo '</tbody><tfoot><tr><th scope="row">Totale</th>';
 foreach ($categories as $category) echo '<td>' . $money($totals[$category]) . '</td>';
 echo '<td>' . $money(array_sum($totals)) . '</td></tr></tfoot></table></div></section>';
-?>
-<script>
-function Dettaglio(button) {
-    const $button = $(button);
-    const categoria = String($button.attr('data-categoria') || '');
-    const mese = String($button.attr('data-mese') || '');
-    const anno = String($button.attr('data-anno') || '');
-    if (!categoria || !mese || !anno) return;
-    $('#viewcategoriadettaglio').text(categoria);
-    const amex = categoria === 'Cdc';
-    $('#insertamex, #dettamex').css('visibility', amex ? 'visible' : 'hidden');
-    $('#VistaDettaglioCategorieMese').modal('show');
-    $.ajax({
-        type: 'POST',
-        url: 'php/preleva_dati_dettagliocategoriemese.php',
-        data: { ajax: 1, categoria: categoria, mese: mese, anno: anno },
-        success: function(response) { $('#dettagliocategoriemese').html(response); },
-        error: function() { $('#dettagliocategoriemese').text('Impossibile caricare il dettaglio.'); }
-    });
-}
-$(document).off('hidden.bs.modal.baCategory', '#VistaDettaglioCategorieMese')
-    .on('hidden.bs.modal.baCategory', '#VistaDettaglioCategorieMese', function() {
-        $('#dettaglioamex').collapse('hide');
-    });
-</script>
